@@ -9,6 +9,11 @@ updates:
     labels:
       - "dependencies"
       - "go"
+    groups:
+      # These share one go.sum and are released together, so single PRs conflict.
+      aws-sdk:
+        patterns:
+          - "github.com/aws/*"
 
   # npm dependencies for UI
   - package-ecosystem: "npm"
@@ -19,6 +24,11 @@ updates:
     labels:
       - "dependencies"
       - "npm"
+    groups:
+      # Angular packages only work together at the same version.
+      angular:
+        patterns:
+          - "@angular/*"
     ignore:
       # Ignore major version updates for Angular
       - dependency-name: "@angular/*"
