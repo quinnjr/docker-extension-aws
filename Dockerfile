@@ -33,7 +33,7 @@ RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags="-s -w" -o /linux-am
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -ldflags="-s -w" -o /linux-arm64/docker-aws .
 RUN CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -ldflags="-s -w" -o /windows-amd64/docker-aws.exe .
 
-# Build the UI with Angular 21 and pnpm
+# Build the UI with Angular 22 and pnpm
 FROM --platform=$BUILDPLATFORM node:24-alpine AS ui-builder
 
 WORKDIR /app
